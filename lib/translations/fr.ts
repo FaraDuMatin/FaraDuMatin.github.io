@@ -80,16 +80,15 @@ export const fr = {
       site: "BorderMate.io",
       fullDescription: "Parlez, et l'application transcrit, traduit et lit le résultat à voix haute dans l'autre langue, entièrement dans le navigateur. Si un service de traduction est en panne, elle passe au suivant (LibreTranslate, puis Lingva, puis MyMemory), et la conversation continue.",
     },
-    // HIDDEN — must stay commented in lockstep with lib/projects.ts (positional merge).
-    // {
-    //   title: "LuminaWave",
-    //   description: "Lâchez votre son et regardez-le prendre vie en visualisations envoûtantes.",
-    //   feature: "Visualisation audio, Analyse FFT, Rendu 3D, Temps réel, Captures partageables",
-    //   stack: "Next.js, React, TypeScript, Tailwind CSS, Three.js, API Web Audio, Vercel Blob",
-    //   github: "LuminaWave",
-    //   site: "LuminaWave.app",
-    //   fullDescription: "LuminaWave transforme l'audio en œuvre 3D explorable. Il effectue une FFT en temps réel sur un fichier MP3, un lien YouTube ou l'entrée micro, associe les bandes de basses, médiums et aigus à des traînées lumineuses de nuages de points rendues avec Three.js, et vous laisse survoler le résultat avec les commandes WASD. Le style de traînée, la forme des points, le lissage et la sensibilité sont réglables, et chaque instant peut être capturé et partagé via un lien unique.",
-    // },
+    {
+      title: "LuminaWave",
+      description: "Transforme une chanson en monde 3D à survoler.",
+      feature: "Visualisation audio, Analyse FFT, Rendu 3D, Temps réel, Captures partageables",
+      stack: "Next.js, React, TypeScript, Tailwind CSS, Three.js, API Web Audio, Vercel Blob",
+      github: "LuminaWave",
+      site: "LuminaWave.app",
+      fullDescription: "Importez un MP3, collez un lien YouTube ou utilisez votre micro. Les basses, médiums et aigus tracent une traînée 3D lumineuse en temps réel, et chaque moment se partage par un lien.",
+    },
     {
       title: "RayTracer",
       description: "Moteur de rendu hors ligne capable de générer des images 3D réalistes.",

@@ -30,10 +30,6 @@ const BACK_FADE = 250;     // ms — Back: project page goes black before the is
 
 const BACKGROUND_KEY = 'background'; // localStorage, like the sound toggle
 
-const counts = Object.fromEntries(
-  categories.map(c => [c, projects.filter(p => p.categories.includes(c)).length])
-) as Record<Category, number>;
-
 // The selected island lives in the URL hash (#ai, #full-stack, #all…) so the browser's
 // back gesture works. No section id uses these names, so the hash never scrolls.
 const slug = (s: Category | 'all') => s.toLowerCase().replace(/ /g, '-');
@@ -110,6 +106,7 @@ export default function Home() {
   const zoom = (from: DOMRect, direction: 'normal' | 'reverse') => {
     // The zoomed header overflows the page; hide the scrollbars meanwhile.
     document.documentElement.style.overflow = 'hidden';
+    document.documentElement.dataset.diving = ''; // flattens the 3D cards (globals.css)
     const cx = from.left + from.width / 2, cy = from.top + from.height / 2;
     const shift = `translate(${window.innerWidth / 2 - cx}px, ${window.innerHeight / 2 - cy}px)`;
     const timing = { duration: DIVE, easing: DIVE_EASE, fill: 'forwards' as const, direction };
@@ -137,6 +134,7 @@ export default function Home() {
       anims.forEach(a => a.cancel());
       if (header) header.style.transformOrigin = '';
       document.documentElement.style.overflow = '';
+      delete document.documentElement.dataset.diving;
     };
   };
 
@@ -211,7 +209,7 @@ export default function Home() {
       }} />
       <Header bare onBack={filter !== null ? goBack : undefined}
         menu={<MobileMenu {...(filter === null && { background, onBackground: pickBackground })} />}>
-        {filter === null && <ProjectFilter active={filter} counts={counts} total={projects.length} onChange={select} />}
+        {filter === null && <ProjectFilter active={filter} color={background} onChange={select} />}
       </Header>
 
       {projects.map((project, index) => {

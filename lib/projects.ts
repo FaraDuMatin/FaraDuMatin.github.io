@@ -134,24 +134,22 @@ export const projects = [
         fullDescription: "Speak, and it transcribes, translates and reads the result aloud in the other language, all in the browser. If one translation service is down, it falls back to the next (LibreTranslate, then Lingva, then MyMemory), so the conversation keeps going.",
         accentColor: "#DECBA4"
     },
-    // HIDDEN until luminawave-img1..9.png exist. Uncomment together with the
-    // matching entry at the same index in lib/translations/en.ts and fr.ts.
-    // {
-    //     title: "LuminaWave",
-    //     description: "Drop your sound and watch it come to life with mesmerizing visualizations.",
-    //     root: "luminawave",
-    //     categories: ["3D", "Full Stack", "Real-time"],
-    //     slideCount: 9,
-    //     imageExtensions: ["png", "png", "png", "png", "png", "png", "png", "png", "png"],
-    //     feature: "Audio Visualization, FFT Analysis, 3D Rendering, Real-time, Shareable Captures",
-    //     stack: "Next.js, React, TypeScript, Tailwind CSS, Three.js, Web Audio API, Vercel Blob",
-    //     github: "LuminaWave",
-    //     githubLink: "https://github.com/FaraDuMatin/HackTheMountain2026",
-    //     site: "LuminaWave.app",
-    //     siteLink: "https://hack-the-mountain2026.vercel.app/",
-    //     fullDescription: "LuminaWave turns audio into explorable 3D artwork. It runs a real-time FFT on an MP3 upload, a YouTube link, or live microphone input, maps bass, mid, and high bands to glowing point-cloud trails rendered with Three.js, and lets you fly through the result with WASD controls. Trail style, point shape, smoothing, and sensitivity are all tunable, and any moment can be captured and shared through a unique link.",
-    //     accentColor: "#7F8BF7"
-    // },
+    {
+        title: "LuminaWave",
+        description: "Turn any song into a 3D world you can fly through.",
+        root: "luminawave",
+        categories: ["3D", "Full Stack", "Real-time"],
+        slideCount: 9,
+        imageExtensions: ["webp", "webp", "webp", "webp", "webp", "webp", "webp", "webp", "webp"],
+        feature: "Audio Visualization, FFT Analysis, 3D Rendering, Real-time, Shareable Captures",
+        stack: "Next.js, React, TypeScript, Tailwind CSS, Three.js, Web Audio API, Vercel Blob",
+        github: "LuminaWave",
+        githubLink: "https://github.com/FaraDuMatin/HackTheMountain2026",
+        site: "LuminaWave.app",
+        siteLink: "https://hack-the-mountain2026.vercel.app/",
+        fullDescription: "Upload an MP3, paste a YouTube link or use your mic. Bass, mids and highs draw a glowing 3D trail in real time, and you can share any moment with a link.",
+        accentColor: "#7F8BF7"
+    },
     {
         title: "RayTracer",
         description: "Offline renderer capable of generating realistic 3D images.",

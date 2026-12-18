@@ -80,16 +80,15 @@ export const en = {
       site: "BorderMate.io",
       fullDescription: "Speak, and it transcribes, translates and reads the result aloud in the other language, all in the browser. If one translation service is down, it falls back to the next (LibreTranslate, then Lingva, then MyMemory), so the conversation keeps going.",
     },
-    // HIDDEN — must stay commented in lockstep with lib/projects.ts (positional merge).
-    // {
-    //   title: "LuminaWave",
-    //   description: "Drop your sound and watch it come to life with mesmerizing visualizations.",
-    //   feature: "Audio Visualization, FFT Analysis, 3D Rendering, Real-time, Shareable Captures",
-    //   stack: "Next.js, React, TypeScript, Tailwind CSS, Three.js, Web Audio API, Vercel Blob",
-    //   github: "LuminaWave",
-    //   site: "LuminaWave.app",
-    //   fullDescription: "LuminaWave turns audio into explorable 3D artwork. It runs a real-time FFT on an MP3 upload, a YouTube link, or live microphone input, maps bass, mid, and high bands to glowing point-cloud trails rendered with Three.js, and lets you fly through the result with WASD controls. Trail style, point shape, smoothing, and sensitivity are all tunable, and any moment can be captured and shared through a unique link.",
-    // },
+    {
+      title: "LuminaWave",
+      description: "Turn any song into a 3D world you can fly through.",
+      feature: "Audio Visualization, FFT Analysis, 3D Rendering, Real-time, Shareable Captures",
+      stack: "Next.js, React, TypeScript, Tailwind CSS, Three.js, Web Audio API, Vercel Blob",
+      github: "LuminaWave",
+      site: "LuminaWave.app",
+      fullDescription: "Upload an MP3, paste a YouTube link or use your mic. Bass, mids and highs draw a glowing 3D trail in real time, and you can share any moment with a link.",
+    },
     {
       title: "RayTracer",
       description: "Offline renderer capable of generating realistic 3D images.",

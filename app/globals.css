@@ -213,6 +213,69 @@ body {
   filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9));
 }
 
+/* Category cards tilting toward the mouse (--tilt-x / --tilt-y set in ProjectFilter.tsx).
+   The icon floats in front of the panel, so it shifts a little more than the rest. */
+
+.tilt-card {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 200ms ease-out;
+}
+.tilt-icon {
+  transform: translateZ(0);
+  transition: transform 300ms ease-out, opacity 500ms;
+}
+.group:hover .tilt-icon,
+.group:focus-visible .tilt-icon {
+  transform: translateZ(45px);
+}
+.tilt-glare {
+  background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 255, 255, 0.14), transparent 60%);
+}
+
+/* "Select screen" layout: the hovered panel opens up and "All" gives its room back. */
+@media (min-width: 640px) {
+  .select-row > * {
+    flex: 1 1 0;
+    transition: flex-grow 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .select-row .tilt-icon {
+    scale: 0.75;
+    transition: scale 450ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 300ms ease-out, opacity 500ms;
+  }
+  .select-row .tilt-card > span:last-child {
+    margin-top: 1.75rem; /* room for the enlarged icon */
+  }
+  .select-row > [data-island='all'],
+  .select-row > :is(:hover, :focus-visible) {
+    flex-grow: 2.3;
+  }
+  .select-row > [data-island='all'] .tilt-icon,
+  .select-row > :is(:hover, :focus-visible) .tilt-icon {
+    scale: 1.2;
+  }
+  .select-row:has(> :is(:hover, :focus-visible):not([data-island='all'])) > [data-island='all'] {
+    flex-grow: 1;
+  }
+  .select-row:has(> :is(:hover, :focus-visible):not([data-island='all'])) > [data-island='all'] .tilt-icon {
+    scale: 0.75;
+  }
+}
+
+/* While the page zooms, the cards are flat: 3D layers would each be rescaled every frame. */
+[data-diving] [data-island] {
+  perspective: none;
+}
+[data-diving] .tilt-card,
+[data-diving] .tilt-card .tilt-icon {
+  transform: none !important;
+  transform-style: flat;
+  transition: none;
+}
+[data-diving] .tilt-glare {
+  display: none;
+}
+
 /* Project parts arriving after the dive, one after another (--dive-delay).
    Opacity + transform only, so it stays smooth. */
 
@@ -226,6 +289,12 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tilt-card,
+  .group:hover .tilt-icon,
+  .group:focus-visible .tilt-icon {
+    transform: none;
+    transition: none;
+  }
   .dive-part {
     animation: none;
   }
